@@ -7,11 +7,21 @@ function scrolled(){const y=Math.max(0,scrollY),open=header.classList.contains('
   header.classList.toggle('solid',open||y>(($('.hero')?.offsetHeight-90)||20));
   if(Math.abs(y-last)>6){header.classList.toggle('hide',!open&&y>last&&y>120);last=y}
   up.classList.toggle('show',y>innerHeight*.9)}
-// текст проступает из дымки по мере скролла
+// текст проступает из дымки слово за словом по мере скролла
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function mist(){if(still)return;$$('.mist').forEach(e=>{const end=document.documentElement.scrollHeight-scrollY-innerHeight<4,
-  p=end?1:Math.min(1,Math.max(0,(innerHeight*.98-e.getBoundingClientRect().top)/(innerHeight*.35)));
-  e.style.opacity=p;e.style.filter=p<1?`blur(${(1-p)*12}px)`:''})}
+function split(node){[...node.childNodes].forEach(c=>{
+  if(c.nodeType===1)return split(c);
+  if(c.nodeType!==3)return;
+  c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map(t=>{
+    if(!t.trim())return t;
+    const s=document.createElement('span');s.className='w';s.textContent=t;s.style.opacity=0;return s}))})}
+const blocks=still?[]:$$('.mist').flatMap(e=>e.matches('h1,h2,p')?[e]:[...e.querySelectorAll('h1,h2,p')])
+  .map(e=>{split(e);return{e,words:[...e.querySelectorAll('.w')]}});
+function mist(){const end=document.documentElement.scrollHeight-scrollY-innerHeight<4;
+  blocks.forEach(({e,words})=>{const p=end?1:Math.min(1,Math.max(0,(innerHeight*.94-e.getBoundingClientRect().top)/(innerHeight*.42))),
+    front=p*(words.length+3);
+    words.forEach((w,i)=>{const k=Math.min(1,Math.max(0,(front-i)/3));
+      w.style.opacity=k;w.style.filter=k<1?`blur(${(1-k)*9}px)`:'none'})})}
 burger.onclick=()=>menu(!header.classList.contains('open'));
 up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>{if(header.classList.contains('open'))menu(false);scrolled();mist()},{passive:true});

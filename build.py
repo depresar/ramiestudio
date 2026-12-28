@@ -3,7 +3,7 @@
 import json, os, glob
 T='https://static.tildacdn.com/'
 LOGO=T+'tild6162-3637-4231-b933-356236303564/noroot.png'
-V='?v=3'
+V='?v=4'
 P=[dict(id=i,name=n,cat=c,price=pr,img=T+img) for i,n,c,pr,img in [
 ('dyuna','Дюна','Кольца',9500,'stor6665-3763-4232-a437-313439383136/9d342225fd5afbb26c6a6e17660b1d75.jpg'),
 ('svyaz','Связь (большое)','Кольца',25000,'stor3664-6562-4533-a338-313163396163/d79d20680ad63124916bb3b4dbf1ba50.jpg'),
@@ -32,7 +32,7 @@ def page(name,title,body,cls=''):
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{title}</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400;500&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css{V}"></head><body class="{cls}">
 <header><a class="logo" href="index.html"><img src="{LOGO}" alt="RåMИ" onerror="this.parentNode.textContent='RåMИ'"></a>
 <nav id="menu">{links}</nav>
