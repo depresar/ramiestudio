@@ -7,8 +7,12 @@ $$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=
   $$('.grid .card').forEach(c=>c.hidden=!!b.dataset.f&&c.dataset.cat!==b.dataset.f)});
 // горизонтальная галерея по скроллу
 const pin=$('.pin'),track=$('.track');
-if(pin){const move=()=>{const max=pin.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-pin.getBoundingClientRect().top/max));
-  track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth-innerWidth)}px)`};
+if(pin){const sticky=$('.sticky');let target=0,x=0,frame=0;
+  const draw=()=>{x+=(target-x)*.16;if(Math.abs(target-x)<.5)x=target;
+    track.style.transform=`translate3d(${-x}px,0,0)`;frame=x===target?0:requestAnimationFrame(draw)};
+  // высоты берём у самих блоков: innerHeight в Safari прыгает вместе с нижней панелью
+  const move=()=>{const max=pin.offsetHeight-sticky.offsetHeight,p=Math.min(1,Math.max(0,-pin.getBoundingClientRect().top/max));
+    target=p*Math.max(0,track.scrollWidth-sticky.clientWidth);if(!frame)frame=requestAnimationFrame(draw)};
   addEventListener('scroll',move,{passive:true});addEventListener('resize',move);move()}
 // «раскопки»: стираем слой
 const cv=$('.stage canvas');

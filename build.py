@@ -18,8 +18,9 @@ def page(name,title,body,cls=''):
     html=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{title}</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body class="{cls}">
+<link rel="stylesheet" href="style.css?v=2"></head><body class="{cls}">
 <header>{logo}<button class="burger" aria-expanded="false">меню</button><nav>{links}</nav></header>
 <main>{body}</main>
 <footer><p class="big">RåMИ</p><p>Бренд аутентичных украшений</p>
@@ -27,7 +28,7 @@ def page(name,title,body,cls=''):
 <div><a href="https://wa.me/79283249180">WhatsApp</a><a href="https://t.me/Cherrisphoto">Telegram</a><a href="https://www.instagram.com/my.ramiestudio">Instagram</a></div>
 <div><a href="tel:+79283249180">+7 928 324-91-80</a><a href="mailto:ramiestudio@mail.ru">ramiestudio@mail.ru</a><a href="{S}/info">Политика и оферта</a></div></div>
 <small>ИП Черкасова К. С. · Черновик нового дизайна</small></footer>
-<script src="script.js"></script></body></html>'''
+<script src="script.js?v=2"></script></body></html>'''
     open(name+'.html','w').write(html)
 
 page('index','RåMИ — аутентичные украшения',f'''
