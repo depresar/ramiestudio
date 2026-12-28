@@ -1,11 +1,63 @@
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$('.burger').onclick=e=>e.target.setAttribute('aria-expanded',$('header').classList.toggle('open'));
+const header=$('header'),burger=$('.burger'),up=$('.up');
+const menu=o=>{header.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);if(o)header.classList.add('solid');else scrolled()};
+let last=scrollY;
+function scrolled(){const y=Math.max(0,scrollY),open=header.classList.contains('open');
+  header.classList.toggle('solid',open||y>(($('.hero')?.offsetHeight-90)||20));
+  if(Math.abs(y-last)>6){header.classList.toggle('hide',!open&&y>last&&y>120);last=y}
+  up.classList.toggle('show',y>innerHeight*.9)}
+// текст проступает из дымки по мере скролла
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mist(){if(still)return;$$('.mist').forEach(e=>{const end=document.documentElement.scrollHeight-scrollY-innerHeight<4,
+  p=end?1:Math.min(1,Math.max(0,(innerHeight*.98-e.getBoundingClientRect().top)/(innerHeight*.35)));
+  e.style.opacity=p;e.style.filter=p<1?`blur(${(1-p)*12}px)`:''})}
+burger.onclick=()=>menu(!header.classList.contains('open'));
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>{if(header.classList.contains('open'))menu(false);scrolled();mist()},{passive:true});
+addEventListener('resize',mist);scrolled();mist();
 const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
 $$('.reveal').forEach(e=>io.observe(e));
-$$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=>x.classList.toggle('on',x===b));
-  $$('.grid .card').forEach(c=>c.hidden=!!b.dataset.f&&c.dataset.cat!==b.dataset.f)});
-// горизонтальная галерея по скроллу
+const filter=f=>{$$('.filters button').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
+  $$('.title~.grid .card').forEach(c=>c.hidden=!!f&&c.dataset.cat!==f)};
+if($('.filters')){$$('.filters button').forEach(b=>b.onclick=()=>filter(b.dataset.f));filter(new URLSearchParams(location.search).get('cat')||'')}
+// корзина, поиск, кабинет
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const rub=v=>v.toLocaleString('ru-RU')+' ₽',byId=id=>PRODUCTS.find(p=>p.id===id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+let cart=load('rami-cart',[]).filter(l=>byId(l.id));
+function drawCart(){const n=cart.reduce((s,l)=>s+l.qty,0);$('#count').textContent=n;$('#count').hidden=!n;
+  const box=$('#cart .items');box.replaceChildren();if(!n){box.append(el('p',{textContent:'Пока пусто.'}));return}
+  cart.forEach((l,i)=>{const p=byId(l.id),step=d=>()=>{l.qty+=d;if(l.qty<1)cart.splice(i,1);update()};
+    box.append(el('div',{className:'line'},el('img',{src:p.img,alt:''}),el('div',{},el('p',{textContent:p.name+(l.size?', размер '+l.size:'')}),el('p',{textContent:rub(p.price)}),
+      el('button',{textContent:'−',ariaLabel:'Меньше',onclick:step(-1)}),el('span',{textContent:l.qty}),el('button',{textContent:'+',ariaLabel:'Больше',onclick:step(1)}))))});
+  const sum=cart.reduce((s,l)=>s+l.qty*byId(l.id).price,0);
+  box.append(el('p',{className:'total'},el('span',{textContent:'Итого'}),el('span',{textContent:rub(sum)})),
+    el('button',{className:'btn',textContent:'Оформить в WhatsApp',onclick:()=>order(sum)}))}
+function order(sum){const u=load('rami-user',{}),lines=cart.map(l=>`${byId(l.id).name}${l.size?' (размер '+l.size+')':''} × ${l.qty}`);
+  const text=['Здравствуйте! Хочу заказать:',...lines,'Итого: '+rub(sum),u.name,u.phone,u.address].filter(Boolean).join('\n');
+  save('rami-orders',[{date:new Date().toLocaleDateString('ru-RU'),text:lines.join(', '),sum},...load('rami-orders',[])].slice(0,20));
+  drawOrders();open('https://wa.me/79283249180?text='+encodeURIComponent(text),'_blank')}
+function update(){save('rami-cart',cart);drawCart()}
+const panel=id=>{$$('.panel').forEach(p=>p.classList.toggle('open',p.id===id));document.body.style.overflow=id?'hidden':''};
+$$('[data-open]').forEach(b=>b.onclick=()=>{menu(false);panel(b.dataset.open);if(b.dataset.open==='search')$('#search input').focus()});
+$$('[data-close]').forEach(b=>b.onclick=()=>panel(''));
+addEventListener('keydown',e=>{if(e.key==='Escape'){panel('');menu(false)}});
+$$('[data-add]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const id=f.dataset.add,size=f.elements.size?.value.trim()||'';
+  const l=cart.find(x=>x.id===id&&x.size===size);l?l.qty++:cart.push({id,size,qty:1});update();panel('cart')});
+const PAGES=[['О бренде','about.html','кристина история смыслы философия'],['Мастерская','workshop.html','адрес визит примерка гоголя'],['Доставка и оплата','info.html','почта самовывоз юkassa контакты информация'],['Личный кабинет','account.html','заказы данные']];
+function find(){const q=$('#search input').value.trim().toLowerCase().replaceAll('ё','е'),box=$('#search .results');
+  const hit=t=>t.toLowerCase().replaceAll('ё','е').includes(q);
+  const goods=PRODUCTS.filter(p=>hit(p.name+' '+p.cat)).map(p=>el('a',{href:`item-${p.id}.html`},el('img',{src:p.img,alt:''}),el('span',{textContent:p.name+' · '+rub(p.price)})));
+  const pages=q?PAGES.filter(([t,,k])=>hit(t+' '+k)).map(([t,h])=>el('a',{href:h,textContent:t})):[];
+  box.replaceChildren(...goods,...pages);if(!box.children.length)box.append(el('p',{textContent:'Ничего не нашлось.'}))}
+$('#search input').oninput=find;find();
+function drawOrders(){const box=$('#orders');if(!box)return;const o=load('rami-orders',[]);
+  box.replaceChildren(...(o.length?o.map(x=>el('p',{textContent:`${x.date}: ${x.text} — ${rub(x.sum)}`})):[el('p',{textContent:'Заказов пока нет.'})]))}
+const form=$('#profile');
+if(form){const u=load('rami-user',{});[...form.elements].forEach(i=>{if(i.name)i.value=u[i.name]||''});
+  form.onsubmit=e=>{e.preventDefault();save('rami-user',Object.fromEntries(new FormData(form)));$('.saved').textContent='Сохранено на этом устройстве'}}
+drawCart();drawOrders();
 const pin=$('.pin'),track=$('.track');
 if(pin){const sticky=$('.sticky');let target=0,x=0,frame=0;
   const draw=()=>{x+=(target-x)*.16;if(Math.abs(target-x)<.5)x=target;

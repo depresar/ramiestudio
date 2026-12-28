@@ -2,21 +2,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Каталог — RåMИ</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2"></head><body class="">
-<header><a class="logo" href="index.html"><img src="https://static.tildacdn.com/tild6162-3637-4231-b933-356236303564/noroot.png" alt="RåMИ" onerror="this.parentNode.textContent='RåMИ'"></a><button class="burger" aria-expanded="false">меню</button><nav><a href="catalog.html" aria-current=page>Каталог</a><a href="about.html">О бренде</a><a href="workshop.html">Мастерская</a><a href="info.html">Информация</a></nav></header>
-<main><section class="title"><p class="eyebrow">каталог</p><h1>Находки</h1>
-<div class="filters"><button class="on" data-f="">Все</button><button data-f="кольцо">Кольца</button><a href="https://ramiestudio.ru/catalog">Подвески и серьги на текущем сайте ↗</a></div></section>
-<section class="grid"><a class="card" data-cat="кольцо" href="https://ramiestudio.ru/catalog/tproduct/741562656-753675047852-dyuna" target="_blank" rel="noopener">
-<figure><img src="https://static.tildacdn.com/stor6665-3763-4232-a437-313439383136/9d342225fd5afbb26c6a6e17660b1d75.jpg" alt="Дюна" loading="lazy"></figure><span class="no">находка № 01</span><h3>Дюна</h3><p>9 500 ₽</p></a><a class="card" data-cat="" href="https://ramiestudio.ru/catalog/tproduct/741562656-580958410033-svyaz-bolshoe" target="_blank" rel="noopener">
-<figure><img src="https://static.tildacdn.com/stor3664-6562-4533-a338-313163396163/d79d20680ad63124916bb3b4dbf1ba50.jpg" alt="Связь (большое)" loading="lazy"></figure><span class="no">находка № 02</span><h3>Связь (большое)</h3><p>25 000 ₽</p></a><a class="card" data-cat="" href="https://ramiestudio.ru/catalog/tproduct/741562656-302638647422-morskaya-rakushka" target="_blank" rel="noopener">
-<figure><img src="https://static.tildacdn.com/stor3138-3034-4261-b336-393139643838/de77ab9ca71cf312c0abcd375a45ffab.jpg" alt="Морская ракушка" loading="lazy"></figure><span class="no">находка № 03</span><h3>Морская ракушка</h3><p>8 900 ₽</p></a><a class="card" data-cat="" href="https://ramiestudio.ru/catalog/tproduct/741562656-482600790912-volna" target="_blank" rel="noopener">
-<figure><img src="https://static.tildacdn.com/stor6564-3363-4135-a161-393761666236/5027574a7822be12221f2f63396d8ddb.jpg" alt="Волна" loading="lazy"></figure><span class="no">находка № 04</span><h3>Волна</h3><p>7 500 ₽</p></a><a class="card" data-cat="кольцо" href="https://ramiestudio.ru/catalog/tproduct/741562656-208391152853-kaff-koltso" target="_blank" rel="noopener">
-<figure><img src="https://static.tildacdn.com/stor6566-3438-4536-b265-353864306130/63e14a8b06118eddc56c54fefafbe945.jpg" alt="Кафф-кольцо" loading="lazy"></figure><span class="no">находка № 05</span><h3>Кафф-кольцо</h3><p>7 000 ₽</p></a></section>
-<p class="note">Чего нет в наличии, можно изготовить на заказ, это примерно 3–5 недель.</p></main>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400;500&family=Marck+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3"></head><body class="">
+<header><a class="logo" href="index.html"><img src="https://static.tildacdn.com/tild6162-3637-4231-b933-356236303564/noroot.png" alt="RåMИ" onerror="this.parentNode.textContent='RåMИ'"></a>
+<nav id="menu"><a href="catalog.html" aria-current=page>Каталог</a><a href="about.html">О бренде</a><a href="workshop.html">Мастерская</a><a href="info.html">Информация</a></nav>
+<div class="tools"><button class="icon" data-open="search" aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button><a class="icon" href="account.html" aria-label="Личный кабинет"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1-4.5 4-6.5 7.5-6.5s6.5 2 7.5 6.5"/></svg></a>
+<button class="icon" data-open="cart" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b id="count" hidden></b></button>
+<button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<main><section class="title"><p class="eyebrow">каталог</p><h1 class="mist">Находки</h1>
+<div class="filters"><button data-f="">Все</button><button data-f="Подвески">Подвески</button><button data-f="Серьги">Серьги</button><button data-f="Кольца">Кольца</button></div></section>
+<section class="grid"><a class="card" data-cat="Кольца" href="item-dyuna.html"><figure><img src="https://static.tildacdn.com/stor6665-3763-4232-a437-313439383136/9d342225fd5afbb26c6a6e17660b1d75.jpg" alt="Дюна" loading="lazy"></figure>
+<span class="no">находка № 01</span><h3>Дюна</h3><p>9 500 ₽</p></a><a class="card" data-cat="Кольца" href="item-svyaz.html"><figure><img src="https://static.tildacdn.com/stor3664-6562-4533-a338-313163396163/d79d20680ad63124916bb3b4dbf1ba50.jpg" alt="Связь (большое)" loading="lazy"></figure>
+<span class="no">находка № 02</span><h3>Связь (большое)</h3><p>25 000 ₽</p></a><a class="card" data-cat="Подвески" href="item-rakushka.html"><figure><img src="https://static.tildacdn.com/stor3138-3034-4261-b336-393139643838/de77ab9ca71cf312c0abcd375a45ffab.jpg" alt="Морская ракушка" loading="lazy"></figure>
+<span class="no">находка № 03</span><h3>Морская ракушка</h3><p>8 900 ₽</p></a><a class="card" data-cat="Кольца" href="item-volna.html"><figure><img src="https://static.tildacdn.com/stor6564-3363-4135-a161-393761666236/5027574a7822be12221f2f63396d8ddb.jpg" alt="Волна" loading="lazy"></figure>
+<span class="no">находка № 04</span><h3>Волна</h3><p>7 500 ₽</p></a><a class="card" data-cat="Серьги" href="item-kaff.html"><figure><img src="https://static.tildacdn.com/stor6566-3438-4536-b265-353864306130/63e14a8b06118eddc56c54fefafbe945.jpg" alt="Кафф-кольцо" loading="lazy"></figure>
+<span class="no">находка № 05</span><h3>Кафф-кольцо</h3><p>7 000 ₽</p></a></section><p class="note">Чего нет в наличии, можно изготовить на заказ, это примерно 3–5 недель.</p></main>
 <footer><p class="big">RåMИ</p><p>Бренд аутентичных украшений</p>
-<div class="cols"><nav><a href="catalog.html" aria-current=page>Каталог</a><a href="about.html">О бренде</a><a href="workshop.html">Мастерская</a><a href="info.html">Информация</a></nav>
+<div class="cols"><div><a href="catalog.html" aria-current=page>Каталог</a><a href="about.html">О бренде</a><a href="workshop.html">Мастерская</a><a href="info.html">Информация</a></div>
 <div><a href="https://wa.me/79283249180">WhatsApp</a><a href="https://t.me/Cherrisphoto">Telegram</a><a href="https://www.instagram.com/my.ramiestudio">Instagram</a></div>
-<div><a href="tel:+79283249180">+7 928 324-91-80</a><a href="mailto:ramiestudio@mail.ru">ramiestudio@mail.ru</a><a href="https://ramiestudio.ru/info">Политика и оферта</a></div></div>
+<div><a href="tel:+79283249180">+7 928 324-91-80</a><a href="mailto:ramiestudio@mail.ru">ramiestudio@mail.ru</a></div></div>
 <small>ИП Черкасова К. С. · Черновик нового дизайна</small></footer>
-<script src="script.js?v=2"></script></body></html>
+<aside class="panel" id="search" aria-label="Поиск"><button class="x" data-close>закрыть</button><input type="search" placeholder="Что найти?" aria-label="Поиск по сайту"><div class="results"></div></aside>
+<aside class="panel side" id="cart" aria-label="Корзина"><button class="x" data-close>закрыть</button><h2>Корзина</h2><div class="items"></div></aside>
+<button class="up" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></button>
+<script src="products.js?v=3"></script><script src="script.js?v=3"></script></body></html>
