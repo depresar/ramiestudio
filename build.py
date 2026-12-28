@@ -3,7 +3,7 @@
 import json, os, glob
 T='https://static.tildacdn.com/'
 LOGO='assets/logo.png'
-V='?v=5'
+V='?v=6'
 P=[dict(id=i,name=n,cat=c,price=pr,img=f'assets/products/{i}.jpg') for i,n,c,pr,img in [
 ('dyuna','Дюна','Кольца',9500,'stor6665-3763-4232-a437-313439383136/9d342225fd5afbb26c6a6e17660b1d75.jpg'),
 ('svyaz','Связь (большое)','Кольца',25000,'stor3664-6562-4533-a338-313163396163/d79d20680ad63124916bb3b4dbf1ba50.jpg'),
@@ -34,21 +34,21 @@ def page(name,title,body,cls=''):
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css{V}"></head><body class="{cls}">
-<header><a class="logo" href="index.html"><img src="{LOGO}" alt="RåMИ" onerror="this.parentNode.textContent='RåMИ'"></a>
+<header><a class="logo" href="index.html"><span class="cap"><img src="{LOGO}" alt="RåMИ"></span></a>
 <nav id="menu">{links}</nav>
 <div class="tools"><button class="icon" data-open="search" aria-label="Поиск">{SEARCH}</button><a class="icon" href="account.html" aria-label="Личный кабинет">{USER}</a>
 <button class="icon" data-open="cart" aria-label="Корзина">{BAG}<b id="count" hidden></b></button>
 <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
 <main>{body}</main>
-<footer><img class="mark" src="{LOGO}" alt="RåMИ"><p>Бренд аутентичных украшений</p>
-<div class="cols"><div>{links}</div>
-<div><a href="https://wa.me/79283249180">WhatsApp</a><a href="https://t.me/Cherrisphoto">Telegram</a><a href="https://www.instagram.com/my.ramiestudio">Instagram</a></div>
-<div><a href="tel:+79283249180">+7 928 324-91-80</a><a href="mailto:ramiestudio@mail.ru">ramiestudio@mail.ru</a></div></div>
-<small>ИП Черкасова К. С. · Черновик нового дизайна</small></footer>
-<aside class="panel" id="search" aria-label="Поиск"><button class="x" data-close>закрыть</button><input type="search" placeholder="Что найти?" aria-label="Поиск по сайту"><div class="results"></div></aside>
-<aside class="panel side" id="cart" aria-label="Корзина"><button class="x" data-close>закрыть</button><h2>Корзина</h2><div class="items"></div></aside>
+<footer><div class="cols"><div class="brand"><span class="cap"><img class="mark" src="{LOGO}" alt="RåMИ"></span><p>Бренд аутентичных украшений</p></div>
+<div><h4>Разделы</h4>{links}</div>
+<div><h4>Мы в сети</h4><a href="https://wa.me/79283249180">WhatsApp</a><a href="https://t.me/Cherrisphoto">Telegram</a><a href="https://www.instagram.com/my.ramiestudio">Instagram</a></div>
+<div><h4>Связаться</h4><a href="tel:+79283249180">+7 928 324-91-80</a><a href="mailto:ramiestudio@mail.ru">ramiestudio@mail.ru</a></div></div>
+<small><span>ИП Черкасова К. С.</span><span>Черновик нового дизайна</span></small></footer>
+<aside data-lenis-prevent class="panel" id="search" aria-label="Поиск"><button class="x" data-close>закрыть</button><input type="search" placeholder="Что найти?" aria-label="Поиск по сайту"><div class="results"></div></aside>
+<aside data-lenis-prevent class="panel side" id="cart" aria-label="Корзина"><button class="x" data-close>закрыть</button><h2>Корзина</h2><div class="items"></div></aside>
 <button class="up" aria-label="Наверх">{icon('<path d="M12 20V5M6 11l6-6 6 6"/>')}</button>
-<script src="products.js{V}"></script><script src="script.js{V}"></script></body></html>'''
+<script src="assets/lenis.min.js"></script><script src="products.js{V}"></script><script src="snow.js{V}"></script><script src="script.js{V}"></script></body></html>'''
     open(name+'.html','w').write(html)
 
 open('products.js','w').write('const PRODUCTS='+json.dumps(P,ensure_ascii=False)+';\n')

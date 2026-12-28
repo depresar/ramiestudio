@@ -89,15 +89,22 @@ input{display:block;width:100%;max-width:440px;height:40px;font:300 16px Manrope
 .line>div{flex:1}.line p+p{margin-top:2px}.line button{background:none;border:0;cursor:pointer;color:var(--mute);padding:4px 10px;font:inherit}.total{display:flex;justify-content:space-between;font:300 26px var(--serif);margin-top:20px}
 .up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#141312d9;color:#eee;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.35s}.up.show{opacity:1;visibility:visible;transform:none}
 
-footer{background:var(--graph);color:#e8e5e0;padding:56px var(--pad) 32px}.mark{height:40px;width:auto;margin-bottom:12px;filter:brightness(0) invert(1)}
-.cols{display:flex;gap:32px 64px;flex-wrap:wrap;margin:32px 0}.cols>*{display:flex;flex-direction:column;gap:10px}footer small{color:#8c867f}
-
+footer{background:var(--graph);color:#e8e5e0;padding:64px var(--pad) 32px}.mark{height:44px;width:auto;filter:brightness(0) invert(1)}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px 24px;padding-bottom:48px}.cols>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.cols .brand{gap:16px}
+h4{font:400 11px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8c867f;margin-bottom:8px}
+footer small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;color:#8c867f;border-top:1px solid #ffffff1a;padding-top:24px;padding-right:56px}
+/* снег на логотипе и поверх сайта */
+.cap{position:relative;display:inline-block;line-height:0}
+.cap::after{content:"";position:absolute;left:0;top:-26.630%;width:100%;height:126.630%;background:url(assets/logo-cap.png) 0 0/100% 100% no-repeat;pointer-events:none}
+#snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40;opacity:0;transition:opacity 1.5s}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
 @media(max-width:800px){
  header{height:64px}.logo img{height:22px}
  header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:20px;padding:24px var(--pad) 32px;background:var(--graph);color:#eee;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .4s,transform .4s,visibility .4s}
  header nav a{opacity:0;transform:translateY(-8px);transition:.35s}header.open nav{opacity:1;visibility:visible;transform:none}
  header.open nav a{opacity:1;transform:none}header.open nav a:nth-child(2){transition-delay:.06s}header.open nav a:nth-child(3){transition-delay:.12s}header.open nav a:nth-child(4){transition-delay:.18s}
  .burger{display:block}
+ .cols{grid-template-columns:1fr 1fr}.cols .brand,.cols>div:last-child{grid-column:1/-1}
  .hero .media{inset:0;aspect-ratio:auto}.hero video{-webkit-mask:none;mask:none;transform:translateY(-12%)}
  .hero .copy{justify-content:flex-end;padding-bottom:36px;background:linear-gradient(transparent 62%,#0c0b0acc 77%,#0c0b0a 90%)}
  .hero h1{font-size:36px}.hero .btn{margin-top:20px}

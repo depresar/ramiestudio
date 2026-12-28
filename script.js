@@ -23,7 +23,9 @@ function mist(){const end=document.documentElement.scrollHeight-scrollY-innerHei
     words.forEach((w,i)=>{const k=Math.min(1,Math.max(0,(front-i)/3));
       w.style.opacity=k;w.style.filter=k<1?`blur(${(1-k)*9}px)`:'none'})})}
 burger.onclick=()=>menu(!header.classList.contains('open'));
-up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// плавный скролл колесом на компьютере; на телефонах остаётся родной
+const lenis=window.Lenis&&!still&&matchMedia('(hover:hover) and (pointer:fine)').matches?new Lenis({lerp:.085,autoRaf:true}):null;
+up.onclick=()=>lenis?lenis.scrollTo(0,{duration:1.4}):scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',()=>{if(header.classList.contains('open'))menu(false);scrolled();mist()},{passive:true});
 addEventListener('resize',mist);scrolled();mist();
 const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
@@ -49,7 +51,7 @@ function order(sum){const u=load('rami-user',{}),lines=cart.map(l=>`${byId(l.id)
   save('rami-orders',[{date:new Date().toLocaleDateString('ru-RU'),text:lines.join(', '),sum},...load('rami-orders',[])].slice(0,20));
   drawOrders();open('https://wa.me/79283249180?text='+encodeURIComponent(text),'_blank')}
 function update(){save('rami-cart',cart);drawCart()}
-const panel=id=>{$$('.panel').forEach(p=>p.classList.toggle('open',p.id===id));document.body.style.overflow=id?'hidden':''};
+const panel=id=>{$$('.panel').forEach(p=>p.classList.toggle('open',p.id===id));document.body.style.overflow=id?'hidden':'';id?lenis?.stop():lenis?.start()};
 $$('[data-open]').forEach(b=>b.onclick=()=>{menu(false);panel(b.dataset.open);if(b.dataset.open==='search')$('#search input').focus()});
 $$('[data-close]').forEach(b=>b.onclick=()=>panel(''));
 addEventListener('keydown',e=>{if(e.key==='Escape'){panel('');menu(false)}});
