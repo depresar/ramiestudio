@@ -2,9 +2,9 @@
 Фото Кристины: assets/kristina.jpg. Фото мастерской: любые .jpg в assets/workshop/"""
 import json, os, glob
 T='https://static.tildacdn.com/'
-LOGO=T+'tild6162-3637-4231-b933-356236303564/noroot.png'
-V='?v=4'
-P=[dict(id=i,name=n,cat=c,price=pr,img=T+img) for i,n,c,pr,img in [
+LOGO='assets/logo.png'
+V='?v=5'
+P=[dict(id=i,name=n,cat=c,price=pr,img=f'assets/products/{i}.jpg') for i,n,c,pr,img in [
 ('dyuna','Дюна','Кольца',9500,'stor6665-3763-4232-a437-313439383136/9d342225fd5afbb26c6a6e17660b1d75.jpg'),
 ('svyaz','Связь (большое)','Кольца',25000,'stor3664-6562-4533-a338-313163396163/d79d20680ad63124916bb3b4dbf1ba50.jpg'),
 ('rakushka','Морская ракушка','Подвески',8900,'stor3138-3034-4261-b336-393139643838/de77ab9ca71cf312c0abcd375a45ffab.jpg'),
@@ -40,7 +40,7 @@ def page(name,title,body,cls=''):
 <button class="icon" data-open="cart" aria-label="Корзина">{BAG}<b id="count" hidden></b></button>
 <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
 <main>{body}</main>
-<footer><p class="big">RåMИ</p><p>Бренд аутентичных украшений</p>
+<footer><img class="mark" src="{LOGO}" alt="RåMИ"><p>Бренд аутентичных украшений</p>
 <div class="cols"><div>{links}</div>
 <div><a href="https://wa.me/79283249180">WhatsApp</a><a href="https://t.me/Cherrisphoto">Telegram</a><a href="https://www.instagram.com/my.ramiestudio">Instagram</a></div>
 <div><a href="tel:+79283249180">+7 928 324-91-80</a><a href="mailto:ramiestudio@mail.ru">ramiestudio@mail.ru</a></div></div>
@@ -53,7 +53,7 @@ def page(name,title,body,cls=''):
 
 open('products.js','w').write('const PRODUCTS='+json.dumps(P,ensure_ascii=False)+';\n')
 def tile(c,img): return f'<a class="tile" href="catalog.html?cat={c}"><img src="{img}" alt="" loading="lazy"><span>{c}</span></a>'
-TILES=tile('Подвески',P[2]['img'])+tile('Серьги',P[4]['img'])+tile('Кольца',P[0]['img'])
+TILES=tile('Подвески',P[2]['img'])+tile('Серьги',P[4]['img'])+tile('Кольца','assets/rings.jpg')
 
 page('index','RåMИ — аутентичные украшения',f'''
 <section class="hero"><div class="media"><video autoplay muted loop playsinline poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
@@ -74,7 +74,7 @@ page('index','RåMИ — аутентичные украшения',f'''
 <section class="shop"><div class="head mist"><p class="eyebrow">мастерская</p><h2>Где рождаются вещи</h2></div>
 <div class="marquee"><div>{RUN*2}</div></div><a class="btn" href="workshop.html">Прийти в мастерскую</a></section>''','home')
 
-page('catalog','Каталог — RåMИ',f'''<section class="title"><p class="eyebrow">каталог</p><h1 class="mist">Находки</h1>
+page('catalog','Каталог — RåMИ',f'''<section class="title"><h1 class="mist">Каталог</h1>
 <div class="filters"><button data-f="">Все</button>{''.join(f'<button data-f="{c}">{c}</button>' for c in CATS)}</div></section>
 <section class="grid">{CARDS}</section><p class="note">Чего нет в наличии, можно изготовить на заказ, это примерно 3–5 недель.</p>''')
 
@@ -88,7 +88,7 @@ for p in P:
 <form data-add="{p['id']}">{size}<button class="btn">В корзину</button></form></div></section>
 <section class="more"><h2 class="mist">Ещё находки</h2><div class="grid">{other}</div></section>''')
 
-page('about','О бренде — RåMИ',f'''<section class="title"><p class="eyebrow">о бренде</p><h1 class="mist">RåMИ</h1></section>
+page('about','О бренде — RåMИ',f'''<section class="title"><h1 class="mist">О бренде</h1></section>
 <section class="split"><figure class="reveal">{portrait}</figure><div class="mist"><h2>Кристина</h2>
 <p>В 2023 году я оставила работу фотографа и открыла мастерскую. Ремеслу училась сама: смотрела, как работают местные ювелиры, разбирала уроки и пробовала.</p>
 <p>Ювелирное дело пришло ко мне вместе с духовным поиском. Каждое украшение отражает главу моей жизни.</p></div></section>
@@ -96,17 +96,17 @@ page('about','О бренде — RåMИ',f'''<section class="title"><p class="e
 <section class="split flip"><figure class="reveal"><img src="assets/butterfly.jpg" alt="Коллаж: бабочка и подвески" loading="lazy"></figure><div class="mist"><h2>Откуда смыслы</h2>
 <p>Этнические мотивы, наскальные рисунки, окаменелости. Несовершенные формы, линии и символы, в которые вложено значение.</p><p>Рами — это травянистое растение из Восточной Азии. Его имя стало именем бренда.</p><a class="btn" href="catalog.html">В каталог</a></div></section>''')
 
-page('workshop','Мастерская — RåMИ',f'''<section class="title"><p class="eyebrow">мастерская</p><h1 class="mist">Мастерская</h1></section>
-<section class="photos">{''.join(shot(i) for i in range(max(3,len(shots))))}</section>
-<section class="rows"><article><h2 class="mist">Приходите примерить</h2><div><p>Можно выбрать украшение из наличия или забрать заказ. О визите договоритесь заранее.</p>
-<p>ул. Гоголя, 1, бывшая гостиница «Эрмитаж», кабинет 211: от входа налево и до конца коридора.</p><a class="btn" href="https://wa.me/79283249180">Договориться о визите</a></div></article></section>''')
+page('workshop','Мастерская — RåMИ',f'''<section class="title"><h1 class="mist">Мастерская</h1><p>Можно прийти, примерить украшения и забрать заказ.</p></section>
+<section class="photos">{''.join(shot(i) for i in range(len(shots)))}</section>
+<section class="split"><figure class="reveal"><img src="assets/building.jpg" alt="Здание бывшей гостиницы «Эрмитаж», где находится мастерская" loading="lazy"></figure><div><h2>Как нас найти</h2>
+<p>ул. Гоголя, 1, бывшая гостиница «Эрмитаж», кабинет 211: от входа налево и до конца коридора.</p><p>О визите договоритесь заранее.</p><a class="btn" href="https://wa.me/79283249180">Договориться о визите</a></div></section>''')
 
-page('info','Информация и контакты — RåMИ','''<section class="title"><p class="eyebrow">информация</p><h1 class="mist">Как заказать</h1></section>
+page('info','Информация и контакты — RåMИ','''<section class="title"><h1 class="mist">Как заказать</h1></section>
 <section class="rows"><article><h2>Оплата</h2><p>Банковская карта, ЮMoney или телефон через ЮKassa, а также частями от Т-Банка.</p></article>
 <article><h2>Доставка</h2><p>Отправляем после оплаты Почтой России, 1 классом. Срок и стоимость зависят от региона и веса, трек-номер придёт на почту.</p></article>
 <article><h2>Самовывоз</h2><p>Из мастерской по договорённости.</p></article>
 <article><h2>Связаться</h2><p><a href="https://wa.me/79283249180">WhatsApp</a> · <a href="https://t.me/Cherrisphoto">Telegram</a> · <a href="mailto:ramiestudio@mail.ru">ramiestudio@mail.ru</a></p></article></section>''')
 
-page('account','Личный кабинет — RåMИ','''<section class="title"><p class="eyebrow">личный кабинет</p><h1 class="mist">Ваши данные</h1><p>Сохраняются только в этом браузере и подставляются в заказ.</p></section>
+page('account','Личный кабинет — RåMИ','''<section class="title"><h1 class="mist">Личный кабинет</h1><p>Сохраняются только в этом браузере и подставляются в заказ.</p></section>
 <section class="rows"><article><h2>Получатель</h2><form id="profile"><label>Имя<input name="name" autocomplete="name"></label><label>Телефон<input name="phone" type="tel" autocomplete="tel"></label><label>Город и адрес<input name="address" autocomplete="street-address"></label><button class="btn">Сохранить</button><p class="saved" role="status"></p></form></article>
 <article><h2>Мои заказы</h2><div id="orders"></div></article></section>''')
