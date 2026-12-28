@@ -25,7 +25,7 @@ header.open .burger i{top:16px;transform:rotate(45deg)}header.open .burger i+i{t
 button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}button.btn:hover{background:var(--ink);color:var(--bg)}
 .link{background:none;border:0;border-bottom:1px solid;color:inherit;cursor:pointer;margin-top:16px;display:inline-block;font-family:inherit}
 
-.hero{position:relative;height:100svh;min-height:600px;background:#0c0b0a;color:#eee;overflow:hidden}
+.hero{position:relative;height:100vh;height:100lvh;min-height:600px;background:#0c0b0a;color:#eee;overflow:hidden}
 .hero .media{position:absolute;top:0;bottom:0;right:6vw;aspect-ratio:9/16}
 .hero video{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent)}
 .hero .copy{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 var(--pad)}
@@ -80,8 +80,14 @@ input{display:block;width:100%;max-width:440px;height:40px;font:300 16px Manrope
 .more{padding-bottom:var(--sec)}.more h2{padding:0 var(--pad);margin-bottom:24px}
 
 .js .reveal{opacity:0;transform:translateY(32px);transition:1.1s}.js .reveal.in{opacity:1;transform:none}
-.rise{animation:fog 2s ease both}@keyframes fog{from{opacity:0;filter:blur(16px);transform:translateY(24px)}}
+.rise{animation:fog 2s 2.6s ease both}.seen .rise{animation-delay:0s}@keyframes fog{from{opacity:0;filter:blur(16px);transform:translateY(24px)}}
 
+.loader{position:fixed;inset:0;height:100vh;height:100lvh;z-index:50;display:grid;place-items:center;background:var(--graph);animation:gone .8s 2.8s ease forwards}
+.loader svg{width:min(56vw,300px);height:auto;overflow:visible;fill:none;stroke:none}
+.loader path{stroke:#ece8e1;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s cubic-bezier(.55,.1,.3,1) .15s forwards}
+.loader .fill{stroke:none;fill:#ece8e1;opacity:0;animation:fill 1s 1.7s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fill{to{opacity:1}}@keyframes gone{to{opacity:0;visibility:hidden}}
+.seen .loader{display:none}
 .panel{position:fixed;inset:0;z-index:30;background:var(--bg);padding:72px var(--pad) 32px;overflow:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(-16px);transition:opacity .4s,transform .4s,visibility .4s}
 .panel.side{left:auto;width:min(440px,100%);padding:72px 24px 32px;transform:translateX(40px);box-shadow:-20px 0 60px #0003}
 .panel.open{opacity:1;visibility:visible;transform:none}.x{position:absolute;top:24px;right:24px;background:none;border:0;cursor:pointer;color:inherit;font:11px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -96,7 +102,7 @@ footer small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 /* снег на логотипе и поверх сайта */
 .cap{position:relative;display:inline-block;line-height:0}
 .cap::after{content:"";position:absolute;left:0;top:-26.630%;width:100%;height:126.630%;background:url(assets/logo-cap.png) 0 0/100% 100% no-repeat;pointer-events:none}
-#snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:40;opacity:0;transition:opacity 1.5s}
+#snow{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;pointer-events:none;z-index:40;opacity:0;transition:opacity 1.5s}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
 @media(max-width:800px){
  header{height:64px}.logo img{height:22px}
@@ -106,7 +112,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  .burger{display:block}
  .cols{grid-template-columns:1fr 1fr}.cols .brand,.cols>div:last-child{grid-column:1/-1}
  .hero .media{inset:0;aspect-ratio:auto}.hero video{-webkit-mask:none;mask:none;transform:translateY(-12%)}
- .hero .copy{justify-content:flex-end;padding-bottom:36px;background:linear-gradient(transparent 62%,#0c0b0acc 77%,#0c0b0a 90%)}
+ .hero .copy{justify-content:flex-end;padding-bottom:24px;padding-bottom:calc(100lvh - 100svh + 20px + env(safe-area-inset-bottom));background:linear-gradient(transparent 60%,#0c0b0ab3 72%,#0c0b0a 87%)}
  .hero h1{font-size:36px}.hero .btn{margin-top:20px}
  .dig,.split,.rows article,.item{grid-template-columns:1fr}.flip figure{order:0}
  .item{padding-top:80px;gap:24px}.title{padding:96px var(--pad) 32px}.rows article{padding:24px 0}
@@ -114,4 +120,4 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
  .track .card{width:min(70vw,44svh)}.cats>div{grid-template-columns:1fr;gap:12px}.tile{aspect-ratio:16/11}
  .marquee img,.marquee .ph{height:96vw}
 }
-@media(prefers-reduced-motion:reduce){.marquee>div{animation:none}.marquee{overflow-x:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.loader{display:none}.rise{animation:none}.marquee>div{animation:none}.marquee{overflow-x:auto}.js .reveal{opacity:1;transform:none;transition:none}}

@@ -3,7 +3,7 @@
 import json, os, glob
 T='https://static.tildacdn.com/'
 LOGO='assets/logo.png'
-V='?v=6'
+V='?v=8'
 P=[dict(id=i,name=n,cat=c,price=pr,img=f'assets/products/{i}.jpg') for i,n,c,pr,img in [
 ('dyuna','Дюна','Кольца',9500,'stor6665-3763-4232-a437-313439383136/9d342225fd5afbb26c6a6e17660b1d75.jpg'),
 ('svyaz','Связь (большое)','Кольца',25000,'stor3664-6562-4533-a338-313163396163/d79d20680ad63124916bb3b4dbf1ba50.jpg'),
@@ -26,6 +26,8 @@ def icon(d): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
 SEARCH=icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>')
 USER=icon('<circle cx="12" cy="8" r="4"/><path d="M4.5 21c1-4.5 4-6.5 7.5-6.5s6.5 2 7.5 6.5"/>')
 BAG=icon('<path d="M5 8h14l-1 13H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>')
+# прелоадер: только на главной и один раз за визит
+LOADER='<div class="loader" aria-hidden="true">'+open('logo-paths.svg.part').read()+'</div><script>try{if(sessionStorage.getItem("rami-seen"))document.documentElement.classList.add("seen");sessionStorage.setItem("rami-seen",1)}catch(e){}</script>'
 def page(name,title,body,cls=''):
     links=''.join(f'<a href="{k}.html"{" aria-current=page" if k==name else ""}>{v}</a>' for k,v in NAV)
     html=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
@@ -33,7 +35,7 @@ def page(name,title,body,cls=''):
 <title>{title}</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css{V}"></head><body class="{cls}">
+<link rel="stylesheet" href="style.css{V}"></head><body class="{cls}">{LOADER if name=="index" else ""}
 <header><a class="logo" href="index.html"><span class="cap"><img src="{LOGO}" alt="RåMИ"></span></a>
 <nav id="menu">{links}</nav>
 <div class="tools"><button class="icon" data-open="search" aria-label="Поиск">{SEARCH}</button><a class="icon" href="account.html" aria-label="Личный кабинет">{USER}</a>
