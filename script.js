@@ -5,6 +5,8 @@ const menu=o=>{header.classList.toggle('open',o);burger.setAttribute('aria-expan
 let last=scrollY;
 function scrolled(){const y=Math.max(0,scrollY),open=header.classList.contains('open');
   header.classList.toggle('solid',open||y>(($('.hero')?.offsetHeight-90)||20));
+  // цвет полос Safari у часов и внизу: тёмный на обложке, светлый дальше
+  if($('.hero'))document.documentElement.classList.toggle('top',y<$('.hero').offsetHeight-90);
   if(Math.abs(y-last)>6){header.classList.toggle('hide',!open&&y>last&&y>120);last=y}
   up.classList.toggle('show',y>innerHeight*.9)}
 // текст проступает из дымки слово за словом по мере скролла

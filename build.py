@@ -3,7 +3,7 @@
 import json, os, glob
 T='https://static.tildacdn.com/'
 LOGO='assets/logo.png'
-V='?v=8'
+V='?v=9'
 P=[dict(id=i,name=n,cat=c,price=pr,img=f'assets/products/{i}.jpg') for i,n,c,pr,img in [
 ('dyuna','Дюна','Кольца',9500,'stor6665-3763-4232-a437-313439383136/9d342225fd5afbb26c6a6e17660b1d75.jpg'),
 ('svyaz','Связь (большое)','Кольца',25000,'stor3664-6562-4533-a338-313163396163/d79d20680ad63124916bb3b4dbf1ba50.jpg'),
@@ -30,8 +30,8 @@ BAG=icon('<path d="M5 8h14l-1 13H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>')
 LOADER='<div class="loader" aria-hidden="true">'+open('logo-paths.svg.part').read()+'</div><script>try{if(sessionStorage.getItem("rami-seen"))document.documentElement.classList.add("seen");sessionStorage.setItem("rami-seen",1)}catch(e){}</script>'
 def page(name,title,body,cls=''):
     links=''.join(f'<a href="{k}.html"{" aria-current=page" if k==name else ""}>{v}</a>' for k,v in NAV)
-    html=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+    html=f'''<!doctype html><html lang="ru" class="{"top" if cls=="home" else ""}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="{"#0c0b0a" if cls=="home" else "#e8e5e0"}"><meta name="robots" content="noindex">
 <title>{title}</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
